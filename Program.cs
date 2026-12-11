@@ -58,11 +58,11 @@ int GetPriority() {
 
 void ShowMenu() {
     Console.Write("Task manager, choose an option: \n");
-    Console.Write("1. Add a title \n");
-    Console.Write("2. View titles \n");
-    Console.Write("3. Delete a title \n");
-    Console.Write("4. Edit a title \n");
-    Console.Write("5. Exit \n");
+
+    string[] menuOptions = { "Add a title", "View titles", "Delete a title", "Edit a title", "Exit" };
+    for (int i = 0; i < menuOptions.Length; i++) {
+        Console.WriteLine($"{i + 1}. {menuOptions[i]}");
+    }
 }
 
 void AddTask(List<string> taskTitles) {
