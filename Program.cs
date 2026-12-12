@@ -1,5 +1,5 @@
 ﻿//bool completed = false;
-List<string> taskTitles = new List<string>();
+List<TaskItem> allTasks = new List<TaskItem>();
 
 int option = 0;
 string optionStr;
@@ -10,16 +10,16 @@ while (option != 5) {
     int.TryParse(optionStr, out option);
     switch (option) {
         case 1:
-            AddTask();
+            AddTask(allTasks);
             break;
         case 2:
-            ShowTasks(taskTitles);
+            ShowTasks(allTasks);
             break;
         case 3:
-            DeleteTask(taskTitles);
+            //  DeleteTask(taskTitles);
             break;
         case 4:
-            EditTask(taskTitles);
+            // EditTask(taskTitles);
             break;
         case 5:
             Console.WriteLine("Goodbye");
@@ -59,19 +59,19 @@ int GetPriority() {
 void ShowMenu() {
     Console.Write("Task manager, choose an option: \n");
 
-    string[] menuOptions = { "Add a title", "View titles", "Delete a title", "Edit a title", "Exit" };
+    string[] menuOptions = { "Add a task", "View tasks", "Delete a task", "Edit a task", "Exit" };
     for (int i = 0; i < menuOptions.Length; i++) {
         Console.WriteLine($"{i + 1}. {menuOptions[i]}");
     }
 }
 
-void AddTask() {
-    TaskItem taskItems = new TaskItem();
+void AddTask(List<TaskItem> allTasks) {
+    TaskItem taskItem = new TaskItem();
 
     Console.Write("Enter title: ");
     string? tempTitle = Console.ReadLine();
     if (!string.IsNullOrWhiteSpace(tempTitle)) {
-        taskItems.Title = tempTitle;
+        taskItem.Title = tempTitle;
     } else {
         Console.WriteLine("Invalid title!");
         return;
@@ -79,18 +79,18 @@ void AddTask() {
     Console.Write("Enter description: ");
     string tempDesc = Console.ReadLine();
     if (!string.IsNullOrWhiteSpace(tempDesc)) {
-        taskItems.Description = tempDesc;
+        taskItem.Description = tempDesc;
     }
-    taskItems.Priority = GetPriority();
+    taskItem.Priority = GetPriority();
 
-    Console.WriteLine($"Title: {taskItems.Title}, Description: {taskItems.Description}, Priority: {taskItems.Priority}, IsCompleted: {taskItems.IsCompleted}");
+    allTasks.Add(taskItem);
 }
 
-void ShowTasks(List<string> taskTitles) {
-    foreach (string title in taskTitles) {
-        Console.WriteLine(title);
+void ShowTasks(List<TaskItem> allTasks) {
+    for (int i = 0; i < allTasks.Count; i++) {
+        Console.WriteLine($"Title: {allTasks[i].Title}, Description: {allTasks[i].Description}, Priority: {allTasks[i].Priority}, IsCompleted: {allTasks[i].IsCompleted}");
     }
-    Console.WriteLine($"Count: {taskTitles.Count}");
+    Console.WriteLine($"Count: {allTasks.Count}");
 }
 
 void DeleteTask(List<string> taskTitles) {
