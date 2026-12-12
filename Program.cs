@@ -10,7 +10,7 @@ while (option != 5) {
     int.TryParse(optionStr, out option);
     switch (option) {
         case 1:
-            AddTask(taskTitles);
+            AddTask();
             break;
         case 2:
             ShowTasks(taskTitles);
@@ -65,13 +65,25 @@ void ShowMenu() {
     }
 }
 
-void AddTask(List<string> taskTitles) {
-    string temp;
+void AddTask() {
+    TaskItem taskItems = new TaskItem();
+
     Console.Write("Enter title: ");
-    temp = Console.ReadLine();
-    if (!string.IsNullOrWhiteSpace(temp)) {
-        taskTitles.Add(temp);
+    string? tempTitle = Console.ReadLine();
+    if (!string.IsNullOrWhiteSpace(tempTitle)) {
+        taskItems.Title = tempTitle;
+    } else {
+        Console.WriteLine("Invalid title!");
+        return;
     }
+    Console.Write("Enter description: ");
+    string tempDesc = Console.ReadLine();
+    if (!string.IsNullOrWhiteSpace(tempDesc)) {
+        taskItems.Description = tempDesc;
+    }
+    taskItems.Priority = GetPriority();
+
+    Console.WriteLine($"Title: {taskItems.Title}, Description: {taskItems.Description}, Priority: {taskItems.Priority}, IsCompleted: {taskItems.IsCompleted}");
 }
 
 void ShowTasks(List<string> taskTitles) {
