@@ -19,7 +19,7 @@ while (option != 5) {
             DeleteTask(allTasks);
             break;
         case 4:
-            // EditTask(taskTitles);
+            EditTask(allTasks);
             break;
         case 5:
             Console.WriteLine("Goodbye");
@@ -69,17 +69,17 @@ void AddTask(List<TaskItem> allTasks) {
     TaskItem taskItem = new TaskItem();
 
     Console.Write("Enter title: ");
-    string? tempTitle = Console.ReadLine();
-    if (!string.IsNullOrWhiteSpace(tempTitle)) {
-        taskItem.Title = tempTitle;
+    string? newTitle = Console.ReadLine();
+    if (!string.IsNullOrWhiteSpace(newTitle)) {
+        taskItem.Title = newTitle;
     } else {
         Console.WriteLine("Invalid title!");
         return;
     }
     Console.Write("Enter description: ");
-    string? tempDesc = Console.ReadLine();
-    if (!string.IsNullOrWhiteSpace(tempDesc)) {
-        taskItem.Description = tempDesc;
+    string? newDesc = Console.ReadLine();
+    if (!string.IsNullOrWhiteSpace(newDesc)) {
+        taskItem.Description = newDesc;
     }
     taskItem.Priority = GetPriority();
 
@@ -107,20 +107,27 @@ void DeleteTask(List<TaskItem> allTasks) {
     }
 }
 
-void EditTask(List<string> taskTitles) {
+void EditTask(List<TaskItem> allTasks) {
     Console.Write("Enter title: ");
-    string? temp = Console.ReadLine();
-    if (!string.IsNullOrWhiteSpace(temp)) {
-        int oldTitle = taskTitles.IndexOf(temp);
-        if (oldTitle != -1) {
+    string? title = Console.ReadLine();
+    if (!string.IsNullOrWhiteSpace(title)) {
+        TaskItem? foundTitle = allTasks.Find(t => t.Title == title);
+        if (foundTitle != null) {
             Console.Write("Enter a new title: ");
             string? newTitle = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(newTitle)) {
-                taskTitles[oldTitle] = newTitle;
-                Console.Write("Task Updated!\n");
+                foundTitle.Title = newTitle;
             } else {
-                Console.Write("Invalid input!\n");
+                Console.WriteLine("Invalid title!");
+                return;
             }
+            Console.Write("Enter a new description: ");
+            string? newDesc = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(newDesc)) {
+                foundTitle.Description = newDesc;
+            }
+            foundTitle.Priority = GetPriority();
+            Console.Write("Task updated!\n");
         } else {
             Console.Write("Task not found!\n");
         }
