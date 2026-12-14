@@ -66,24 +66,18 @@ void ShowMenu() {
 }
 
 void AddTask(List<TaskItem> allTasks) {
-    TaskItem taskItem = new TaskItem();
-
     Console.Write("Enter title: ");
     string? newTitle = Console.ReadLine();
     if (!string.IsNullOrWhiteSpace(newTitle)) {
-        taskItem.Title = newTitle;
+        Console.Write("Enter description: ");
+        string? newDesc = Console.ReadLine();
+        int newPriority = GetPriority();
+        TaskItem taskItem = new TaskItem(newTitle, newDesc ?? "", newPriority);
+        allTasks.Add(taskItem);
     } else {
         Console.WriteLine("Invalid title!");
         return;
     }
-    Console.Write("Enter description: ");
-    string? newDesc = Console.ReadLine();
-    if (!string.IsNullOrWhiteSpace(newDesc)) {
-        taskItem.Description = newDesc;
-    }
-    taskItem.Priority = GetPriority();
-
-    allTasks.Add(taskItem);
 }
 
 void ShowTasks(List<TaskItem> allTasks) {
