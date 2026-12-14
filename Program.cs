@@ -2,7 +2,7 @@
 List<TaskItem> allTasks = new List<TaskItem>();
 
 int option = 0;
-string optionStr;
+string? optionStr;
 
 while (option != 5) {
     ShowMenu();
@@ -16,7 +16,7 @@ while (option != 5) {
             ShowTasks(allTasks);
             break;
         case 3:
-            //  DeleteTask(taskTitles);
+            DeleteTask(allTasks);
             break;
         case 4:
             // EditTask(taskTitles);
@@ -46,7 +46,7 @@ int GetPriority() {
     while (true) {
         Console.Write("Enter priority: ");
 
-        string priorityStr = Console.ReadLine();
+        string? priorityStr = Console.ReadLine();
         bool success = int.TryParse(priorityStr, out priority);
         if (success && IsValidPriority(priority)) {
             return priority;
@@ -77,7 +77,7 @@ void AddTask(List<TaskItem> allTasks) {
         return;
     }
     Console.Write("Enter description: ");
-    string tempDesc = Console.ReadLine();
+    string? tempDesc = Console.ReadLine();
     if (!string.IsNullOrWhiteSpace(tempDesc)) {
         taskItem.Description = tempDesc;
     }
@@ -93,12 +93,13 @@ void ShowTasks(List<TaskItem> allTasks) {
     Console.WriteLine($"Count: {allTasks.Count}");
 }
 
-void DeleteTask(List<string> taskTitles) {
-    string temp;
+void DeleteTask(List<TaskItem> allTasks) {
     Console.Write("Enter title: ");
-    temp = Console.ReadLine();
-    if (!string.IsNullOrWhiteSpace(temp)) {
-        if (taskTitles.Remove(temp)) {
+    string? title = Console.ReadLine();
+    if (!string.IsNullOrWhiteSpace(title)) {
+        TaskItem? foundTitle = allTasks.Find(t => t.Title == title);
+        if (foundTitle != null) {
+            allTasks.Remove(foundTitle);
             Console.Write("Task deleted!\n");
         } else {
             Console.Write("Task not found!\n");
@@ -107,14 +108,13 @@ void DeleteTask(List<string> taskTitles) {
 }
 
 void EditTask(List<string> taskTitles) {
-    string temp;
     Console.Write("Enter title: ");
-    temp = Console.ReadLine();
+    string? temp = Console.ReadLine();
     if (!string.IsNullOrWhiteSpace(temp)) {
         int oldTitle = taskTitles.IndexOf(temp);
         if (oldTitle != -1) {
             Console.Write("Enter a new title: ");
-            string newTitle = Console.ReadLine();
+            string? newTitle = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(newTitle)) {
                 taskTitles[oldTitle] = newTitle;
                 Console.Write("Task Updated!\n");
