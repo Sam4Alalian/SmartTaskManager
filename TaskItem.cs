@@ -1,8 +1,8 @@
 class TaskItem {
-    public string Title;
-    public string Description;
-    public int Priority;
-    public bool IsCompleted;
+    public string Title { get; set; }
+    public string Description { get; set; }
+    public int Priority { get; set; }
+    public bool IsCompleted { get; set; }
 
     public TaskItem(string title, string description, int priority) {
         Title = title;
