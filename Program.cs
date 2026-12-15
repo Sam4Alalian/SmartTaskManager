@@ -82,35 +82,39 @@ void AddTask(List<TaskItem> allTasks) {
 
 void ShowTasks(List<TaskItem> allTasks) {
     for (int i = 0; i < allTasks.Count; i++) {
-        Console.WriteLine($"Title: {allTasks[i].Title}, Description: {allTasks[i].Description}, Priority: {allTasks[i].Priority}, IsCompleted: {allTasks[i].IsCompleted}");
+        Console.WriteLine($"ID: {allTasks[i].Id}, Title: {allTasks[i].Title}, Description: {allTasks[i].Description}, Priority: {allTasks[i].Priority}, IsCompleted: {allTasks[i].IsCompleted}");
     }
     Console.WriteLine($"Count: {allTasks.Count}");
 }
 
 void DeleteTask(List<TaskItem> allTasks) {
-    Console.Write("Enter title: ");
-    string? title = Console.ReadLine();
-    if (!string.IsNullOrWhiteSpace(title)) {
-        TaskItem? foundTitle = allTasks.Find(t => t.Title == title);
-        if (foundTitle != null) {
-            allTasks.Remove(foundTitle);
-            Console.Write("Task deleted!\n");
+    Console.Write("Enter ID: ");
+    int id;
+    bool success = int.TryParse(Console.ReadLine(), out id);
+    if (success) {
+        TaskItem? foundTask = allTasks.Find(t => t.Id == id);
+        if (foundTask != null) {
+            allTasks.Remove(foundTask);
+            Console.WriteLine("Task deleted!");
         } else {
-            Console.Write("Task not found!\n");
+            Console.WriteLine("Task not found!");
         }
+    } else {
+        Console.WriteLine("Invalid ID!");
     }
 }
 
 void EditTask(List<TaskItem> allTasks) {
-    Console.Write("Enter title: ");
-    string? title = Console.ReadLine();
-    if (!string.IsNullOrWhiteSpace(title)) {
-        TaskItem? foundTitle = allTasks.Find(t => t.Title == title);
-        if (foundTitle != null) {
+    Console.Write("Enter ID: ");
+    int id;
+    bool success = int.TryParse(Console.ReadLine(), out id);
+    if (success) {
+        TaskItem? foundTask = allTasks.Find(t => t.Id == id);
+        if (foundTask != null) {
             Console.Write("Enter a new title: ");
             string? newTitle = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(newTitle)) {
-                foundTitle.Title = newTitle;
+                foundTask.Title = newTitle;
             } else {
                 Console.WriteLine("Invalid title!");
                 return;
@@ -118,12 +122,14 @@ void EditTask(List<TaskItem> allTasks) {
             Console.Write("Enter a new description: ");
             string? newDesc = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(newDesc)) {
-                foundTitle.Description = newDesc;
+                foundTask.Description = newDesc;
             }
-            foundTitle.Priority = GetPriority();
-            Console.Write("Task updated!\n");
+            foundTask.Priority = GetPriority();
+            Console.WriteLine("Task updated!");
         } else {
-            Console.Write("Task not found!\n");
+            Console.WriteLine("Task not found!");
         }
+    } else {
+        Console.WriteLine("Invalid ID!");
     }
 }
