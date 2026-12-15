@@ -1,0 +1,6 @@
+class PersonalTask : TaskItem {
+    public string Category { get; set; }
+    public PersonalTask(string title, string description, int priority, string category) : base(title, description, priority) {
+        Category = category;
+    }
+}

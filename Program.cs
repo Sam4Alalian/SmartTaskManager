@@ -60,7 +60,7 @@ int GetPriority() {
 }
 
 void ShowMenu() {
-    Console.Write("Task manager, choose an option: \n");
+    Console.WriteLine("Task manager, choose an option:");
 
     string[] menuOptions = { "Add a task", "View tasks", "Delete a task", "Edit a task", "Toggle task completion", "Exit" };
     for (int i = 0; i < menuOptions.Length; i++) {
