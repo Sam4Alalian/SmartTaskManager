@@ -13,12 +13,19 @@ class TaskItem {
         }
     }
     public bool IsCompleted { get; private set; }
+    private static int _nextId = 1;
+    public int Id { get; }
+
+
+
 
     public TaskItem(string title, string description, int priority) {
         Title = title;
         Description = description;
         Priority = priority;
         IsCompleted = false;
+        Id = _nextId;
+        _nextId++;
     }
 
     public void MarkAsCompleted() {
