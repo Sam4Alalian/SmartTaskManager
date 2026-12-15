@@ -1,7 +1,17 @@
 class TaskItem {
     public string Title { get; set; }
     public string Description { get; set; }
-    public int Priority { get; set; }
+    private int _priority = 1;
+    public int Priority {
+        get {
+            return _priority;
+        }
+        set {
+            if (value > 0 && value < 6) {
+                _priority = value;
+            }
+        }
+    }
     public bool IsCompleted { get; private set; }
 
     public TaskItem(string title, string description, int priority) {
