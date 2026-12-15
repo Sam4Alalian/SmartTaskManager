@@ -4,7 +4,7 @@ List<TaskItem> allTasks = new List<TaskItem>();
 int option = 0;
 string? optionStr;
 
-while (option != 5) {
+while (option != 6) {
     ShowMenu();
     optionStr = Console.ReadLine();
     int.TryParse(optionStr, out option);
@@ -22,6 +22,9 @@ while (option != 5) {
             EditTask(allTasks);
             break;
         case 5:
+            ToggleTaskCompletion(allTasks);
+            break;
+        case 6:
             Console.WriteLine("Goodbye");
             break;
         default:
@@ -59,7 +62,7 @@ int GetPriority() {
 void ShowMenu() {
     Console.Write("Task manager, choose an option: \n");
 
-    string[] menuOptions = { "Add a task", "View tasks", "Delete a task", "Edit a task", "Exit" };
+    string[] menuOptions = { "Add a task", "View tasks", "Delete a task", "Edit a task", "Toggle task completion", "Exit" };
     for (int i = 0; i < menuOptions.Length; i++) {
         Console.WriteLine($"{i + 1}. {menuOptions[i]}");
     }
@@ -126,6 +129,26 @@ void EditTask(List<TaskItem> allTasks) {
             }
             foundTask.Priority = GetPriority();
             Console.WriteLine("Task updated!");
+        } else {
+            Console.WriteLine("Task not found!");
+        }
+    } else {
+        Console.WriteLine("Invalid ID!");
+    }
+}
+
+void ToggleTaskCompletion(List<TaskItem> allTasks) {
+    Console.Write("Enter ID: ");
+    int id;
+    bool success = int.TryParse(Console.ReadLine(), out id);
+    if (success) {
+        TaskItem? foundTask = allTasks.Find(t => t.Id == id);
+        if (foundTask != null && !foundTask.IsCompleted) {
+            foundTask.MarkAsCompleted();
+            Console.WriteLine("Task completed!");
+        } else if (foundTask != null && foundTask.IsCompleted) {
+            foundTask.MarkAsIncomplete();
+            Console.WriteLine("Task marked as incomplete!");
         } else {
             Console.WriteLine("Task not found!");
         }
