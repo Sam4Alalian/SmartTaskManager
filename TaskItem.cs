@@ -16,9 +16,6 @@ class TaskItem {
     private static int _nextId = 1;
     public int Id { get; }
 
-
-
-
     public TaskItem(string title, string description, int priority) {
         Title = title;
         Description = description;
