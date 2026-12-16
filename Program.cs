@@ -1,5 +1,4 @@
-﻿//bool completed = false;
-List<TaskItem> allTasks = new List<TaskItem>();
+﻿List<TaskItem> allTasks = new List<TaskItem>();
 
 int option = 0;
 string? optionStr;
@@ -25,20 +24,13 @@ while (option != 6) {
             ToggleTaskCompletion(allTasks);
             break;
         case 6:
-            Console.WriteLine("Goodbye");
+            Console.WriteLine("Goodbye!");
             break;
         default:
-            Console.WriteLine("Invalid option");
+            Console.WriteLine("Invalid option!");
             break;
     }
 }
-
-//Console.Write("Enter description: ");
-//string? description = Console.ReadLine();
-
-//int? priority = GetPriority();
-
-//Console.WriteLine($"Title: {title}\nDescription: {description}\nPriority: {priority}\nCompleted: {completed}");
 
 bool IsValidPriority(int num) {
     return num < 6 && num > 0;
@@ -69,18 +61,66 @@ void ShowMenu() {
 }
 
 void AddTask(List<TaskItem> allTasks) {
+    Console.WriteLine("Select task type:");
+
+    string[] taskMenuOptions = { "Regular task", "Work task", "Personal task", "Exit" };
+    for (int i = 0; i < taskMenuOptions.Length; i++) {
+        Console.WriteLine($"{i + 1}. {taskMenuOptions[i]}");
+    }
+
+    int taskOption = 0;
+    string? taskOptionStr;
+
+    taskOptionStr = Console.ReadLine();
+    int.TryParse(taskOptionStr, out taskOption);
+    if (taskOption == 4) {
+        return;
+    }
+    if (taskOption > 3 || taskOption < 1) {
+        Console.WriteLine("Invalid option!");
+        return;
+    }
     Console.Write("Enter title: ");
     string? newTitle = Console.ReadLine();
     if (!string.IsNullOrWhiteSpace(newTitle)) {
         Console.Write("Enter description: ");
         string? newDesc = Console.ReadLine();
         int newPriority = GetPriority();
-        TaskItem taskItem = new TaskItem(newTitle, newDesc ?? "", newPriority);
-        allTasks.Add(taskItem);
+
+        switch (taskOption) {
+            case 1:
+                TaskItem taskItem = new TaskItem(newTitle, newDesc ?? "", newPriority);
+                allTasks.Add(taskItem);
+                return;
+            case 2:
+                Console.Write("Enter a company: ");
+                string? newCompany = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(newCompany)) {
+                    TaskItem companyTaskItem = new WorkTask(newTitle, newDesc ?? "", newPriority, newCompany);
+                    allTasks.Add(companyTaskItem);
+                } else {
+                    Console.WriteLine("Please enter a company!");
+                }
+                return;
+            case 3:
+                Console.Write("Enter a category: ");
+                string? newPersonal = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(newPersonal)) {
+                    TaskItem personalTaskItem = new PersonalTask(newTitle, newDesc ?? "", newPriority, newPersonal);
+                    allTasks.Add(personalTaskItem);
+                } else {
+                    Console.WriteLine("Please enter a category!");
+                }
+                return;
+            default:
+                Console.WriteLine("Invalid option!");
+                return;
+        }
     } else {
         Console.WriteLine("Invalid title!");
         return;
     }
+
 }
 
 void ShowTasks(List<TaskItem> allTasks) {
