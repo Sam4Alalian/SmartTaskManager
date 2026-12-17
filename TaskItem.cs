@@ -34,6 +34,8 @@ abstract class TaskItem {
     }
 
     public virtual string GetDetails() {
-        return $"ID: {Id}, Title: {Title}, Description: {Description}, Priority: {Priority}, IsCompleted: {IsCompleted}";
+        return $"Type: {GetTaskType()}, ID: {Id}, Title: {Title}, Description: {Description}, Priority: {Priority}, IsCompleted: {IsCompleted}";
     }
+
+    public abstract string GetTaskType();
 }

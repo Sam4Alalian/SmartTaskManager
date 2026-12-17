@@ -7,4 +7,8 @@ class WorkTask : TaskItem {
     public override string GetDetails() {
         return $"{base.GetDetails()}, Company: {Company}";
     }
+
+    public override string GetTaskType() {
+        return "Work";
+    }
 }

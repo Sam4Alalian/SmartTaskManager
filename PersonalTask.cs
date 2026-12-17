@@ -7,4 +7,8 @@ class PersonalTask : TaskItem {
     public override string GetDetails() {
         return $"{base.GetDetails()}, Category: {Category}";
     }
+
+    public override string GetTaskType() {
+        return "Personal";
+    }
 }
