@@ -1,4 +1,4 @@
-abstract class TaskItem {
+abstract class TaskItem : ICompletable {
     public string Title { get; set; }
     public string Description { get; set; }
     private int _priority = 1;
