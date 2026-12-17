@@ -125,7 +125,7 @@ void AddTask(List<TaskItem> allTasks) {
 
 void ShowTasks(List<TaskItem> allTasks) {
     for (int i = 0; i < allTasks.Count; i++) {
-        Console.WriteLine($"ID: {allTasks[i].Id}, Title: {allTasks[i].Title}, Description: {allTasks[i].Description}, Priority: {allTasks[i].Priority}, IsCompleted: {allTasks[i].IsCompleted}");
+        Console.WriteLine(allTasks[i].GetDetails());
     }
     Console.WriteLine($"Count: {allTasks.Count}");
 }

@@ -32,4 +32,8 @@ class TaskItem {
     public void MarkAsIncomplete() {
         IsCompleted = false;
     }
+
+    public virtual string GetDetails() {
+        return $"ID: {Id}, Title: {Title}, Description: {Description}, Priority: {Priority}, IsCompleted: {IsCompleted}";
+    }
 }
