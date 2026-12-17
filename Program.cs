@@ -89,7 +89,7 @@ void AddTask(List<TaskItem> allTasks) {
 
         switch (taskOption) {
             case 1:
-                TaskItem taskItem = new TaskItem(newTitle, newDesc ?? "", newPriority);
+                TaskItem taskItem = new RegularTask(newTitle, newDesc ?? "", newPriority);
                 allTasks.Add(taskItem);
                 return;
             case 2:

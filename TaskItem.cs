@@ -1,4 +1,4 @@
-class TaskItem {
+abstract class TaskItem {
     public string Title { get; set; }
     public string Description { get; set; }
     private int _priority = 1;
@@ -16,7 +16,7 @@ class TaskItem {
     private static int _nextId = 1;
     public int Id { get; }
 
-    public TaskItem(string title, string description, int priority) {
+    protected TaskItem(string title, string description, int priority) {
         Title = title;
         Description = description;
         Priority = priority;
