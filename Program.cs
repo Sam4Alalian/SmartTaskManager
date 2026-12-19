@@ -78,6 +78,7 @@ void AddTask(List<TaskItem> allTasks) {
     }
     if (taskOption > 3 || taskOption < 1) {
         Console.WriteLine("Invalid option!");
+
         return;
     }
     Console.Write("Enter title: ");
@@ -91,6 +92,7 @@ void AddTask(List<TaskItem> allTasks) {
             case 1:
                 TaskItem taskItem = new RegularTask(newTitle, newDesc ?? "", newPriority);
                 allTasks.Add(taskItem);
+
                 return;
             case 2:
                 Console.Write("Enter a company: ");
@@ -101,6 +103,7 @@ void AddTask(List<TaskItem> allTasks) {
                 } else {
                     Console.WriteLine("Please enter a company!");
                 }
+
                 return;
             case 3:
                 Console.Write("Enter a category: ");
@@ -114,10 +117,12 @@ void AddTask(List<TaskItem> allTasks) {
                 return;
             default:
                 Console.WriteLine("Invalid option!");
+
                 return;
         }
     } else {
         Console.WriteLine("Invalid title!");
+
         return;
     }
 
@@ -127,6 +132,7 @@ void ShowTasks(List<TaskItem> allTasks) {
     for (int i = 0; i < allTasks.Count; i++) {
         Console.WriteLine(allTasks[i].GetDetails());
     }
+
     Console.WriteLine($"Count: {allTasks.Count}");
 }
 
@@ -153,6 +159,7 @@ void EditTask(List<TaskItem> allTasks) {
     bool success = int.TryParse(Console.ReadLine(), out id);
     if (success) {
         TaskItem? foundTask = allTasks.Find(t => t.Id == id);
+
         if (foundTask != null) {
             Console.Write("Enter a new title: ");
             string? newTitle = Console.ReadLine();
@@ -160,6 +167,7 @@ void EditTask(List<TaskItem> allTasks) {
                 foundTask.Title = newTitle;
             } else {
                 Console.WriteLine("Invalid title!");
+
                 return;
             }
             Console.Write("Enter a new description: ");
@@ -183,6 +191,7 @@ void ToggleTaskCompletion(List<TaskItem> allTasks) {
     bool success = int.TryParse(Console.ReadLine(), out id);
     if (success) {
         TaskItem? foundTask = allTasks.Find(t => t.Id == id);
+
         if (foundTask != null && !foundTask.IsCompleted) {
             foundTask.MarkAsCompleted();
             Console.WriteLine("Task completed!");
