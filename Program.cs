@@ -3,7 +3,7 @@
 int option = 0;
 string? optionStr;
 
-while (option != 6) {
+while (option != 7) {
     ShowMenu();
     optionStr = Console.ReadLine();
     int.TryParse(optionStr, out option);
@@ -24,6 +24,9 @@ while (option != 6) {
             ToggleTaskCompletion(allTasks);
             break;
         case 6:
+            AddSubTask(allTasks);
+            break;
+        case 7:
             Console.WriteLine("Goodbye!");
             break;
         default:
@@ -54,7 +57,7 @@ int GetPriority() {
 void ShowMenu() {
     Console.WriteLine("Task manager, choose an option:");
 
-    string[] menuOptions = { "Add a task", "View tasks", "Delete a task", "Edit a task", "Toggle task completion", "Exit" };
+    string[] menuOptions = { "Add a task", "View tasks", "Delete a task", "Edit a task", "Toggle task completion", "Add a subtask", "Exit" };
     for (int i = 0; i < menuOptions.Length; i++) {
         Console.WriteLine($"{i + 1}. {menuOptions[i]}");
     }
@@ -81,6 +84,7 @@ void AddTask(List<TaskItem> allTasks) {
 
         return;
     }
+
     Console.Write("Enter title: ");
     string? newTitle = Console.ReadLine();
     if (!string.IsNullOrWhiteSpace(newTitle)) {
@@ -131,6 +135,9 @@ void AddTask(List<TaskItem> allTasks) {
 void ShowTasks(List<TaskItem> allTasks) {
     for (int i = 0; i < allTasks.Count; i++) {
         Console.WriteLine(allTasks[i].GetDetails());
+        foreach (SubTask subtask in allTasks[i].SubTasks) {
+            Console.WriteLine($"- {subtask.Title} | Completed: {subtask.IsCompleted}");
+        }
     }
 
     Console.WriteLine($"Count: {allTasks.Count}");
@@ -198,6 +205,32 @@ void ToggleTaskCompletion(List<TaskItem> allTasks) {
         } else if (foundTask != null && foundTask.IsCompleted) {
             foundTask.MarkAsIncomplete();
             Console.WriteLine("Task marked as incomplete!");
+        } else {
+            Console.WriteLine("Task not found!");
+        }
+    } else {
+        Console.WriteLine("Invalid ID!");
+    }
+}
+
+void AddSubTask(List<TaskItem> allTasks) {
+    Console.Write("Enter ID: ");
+    int id;
+    bool success = int.TryParse(Console.ReadLine(), out id);
+    if (success) {
+        TaskItem? foundTask = allTasks.Find(t => t.Id == id);
+
+        if (foundTask != null) {
+            Console.Write("Enter the subtask title: ");
+
+            string? newTitle = Console.ReadLine();
+            if (!string.IsNullOrWhiteSpace(newTitle)) {
+                SubTask subTask = new SubTask(newTitle);
+                foundTask.AddSubTask(subTask);
+                Console.WriteLine("Subtask added!");
+            } else {
+                Console.WriteLine("Invalid Title!");
+            }
         } else {
             Console.WriteLine("Task not found!");
         }
