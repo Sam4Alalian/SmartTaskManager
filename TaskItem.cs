@@ -16,6 +16,8 @@ abstract class TaskItem : ICompletable {
     private static int _nextId = 1;
     public int Id { get; }
 
+    public List<SubTask> SubTasks { get; } = new List<SubTask>();
+
     protected TaskItem(string title, string description, int priority) {
         Title = title;
         Description = description;
@@ -35,6 +37,10 @@ abstract class TaskItem : ICompletable {
 
     public virtual string GetDetails() {
         return $"Type: {GetTaskType()}, ID: {Id}, Title: {Title}, Description: {Description}, Priority: {Priority}, IsCompleted: {IsCompleted}";
+    }
+
+    public void AddSubTask(SubTask subTask) {
+        SubTasks.Add(subTask);
     }
 
     public abstract string GetTaskType();
