@@ -136,7 +136,7 @@ void ShowTasks(List<TaskItem> allTasks) {
     for (int i = 0; i < allTasks.Count; i++) {
         Console.WriteLine(allTasks[i].GetDetails());
         foreach (SubTask subtask in allTasks[i].SubTasks) {
-            Console.WriteLine($"- {subtask.Title} | Completed: {subtask.IsCompleted}");
+            Console.WriteLine($"\t - {subtask.Title} | Completed: {subtask.IsCompleted}");
         }
     }
 

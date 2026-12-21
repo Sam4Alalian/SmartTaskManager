@@ -15,8 +15,12 @@ abstract class TaskItem : ICompletable {
     public bool IsCompleted { get; private set; }
     private static int _nextId = 1;
     public int Id { get; }
-
-    public List<SubTask> SubTasks { get; } = new List<SubTask>();
+    private readonly List<SubTask> _subTasks = new List<SubTask>();
+    public IReadOnlyList<SubTask> SubTasks {
+        get {
+            return _subTasks.AsReadOnly();
+        }
+    }
 
     protected TaskItem(string title, string description, int priority) {
         Title = title;
@@ -40,7 +44,7 @@ abstract class TaskItem : ICompletable {
     }
 
     public void AddSubTask(SubTask subTask) {
-        SubTasks.Add(subTask);
+        _subTasks.Add(subTask);
     }
 
     public abstract string GetTaskType();
